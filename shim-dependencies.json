@@ -5,11 +5,12 @@
     {
       "path": "vendor/lib/egl/libGLES_mali.so",
       "add_needed": [
+        "libshim_region.so",
         "libshim_atomic.so",
         "libutilscallstack.so"
       ],
       "before_sha256": "4c365a043e4c9c030176e533ef619f1842730a3895c14b715760d9d2439deb27",
-      "after_sha256": "ed022b5d0759f381fc1e8a34810281cd7f89826974a098bc6ab1e1f1e595b313",
+      "after_sha256": "5ceefa3d7b76bf8a7a5f94f3bb473ddc0d959348f20fee12546f1d027e0f06aa",
       "needed_before": [
         "libbinder.so",
         "libc.so",
@@ -30,6 +31,7 @@
         "libutils.so"
       ],
       "needed_after": [
+        "libshim_region.so",
         "libshim_atomic.so",
         "libutilscallstack.so",
         "libbinder.so",
@@ -50,7 +52,16 @@
         "libui.so",
         "libutils.so"
       ],
-      "reason": "CallStack moved from libutils to libutilscallstack on newer Android."
+      "reason": "CallStack moved from libutils to libutilscallstack on newer Android. Use the legacy Region layout for the stock Mali driver's inline accesses.",
+      "rename_dynamic_symbols": {
+        "_ZN7android6RegionC1Ev": "legacy_region_init",
+        "_ZN7android6RegionD1Ev": "legacy_region_destroy",
+        "_ZN7android6Region3setEjj": "legacy_region_set",
+        "_ZN7android6Region5clearEv": "legacy_region_clear",
+        "_ZN7android6Region6orSelfERKNS_4RectE": "legacy_region_union",
+        "_ZN7android6Region12subtractSelfERKNS_4RectE": "legacy_region_subtract",
+        "_ZNK7android6Region8getArrayEPj": "legacy_region_get_array"
+      }
     },
     {
       "path": "vendor/lib/libgpu_aux.so",
@@ -86,11 +97,12 @@
     {
       "path": "vendor/lib64/egl/libGLES_mali.so",
       "add_needed": [
+        "libshim_region.so",
         "libshim_atomic.so",
         "libutilscallstack.so"
       ],
       "before_sha256": "2420e81581bf51215b7b92823ee882153a69ca1cfecee5522e4cefe2a68ac295",
-      "after_sha256": "e5d7496961cc4143dfc8436cced59c59ac3d9b5c26944ab63f8ec96577cd594a",
+      "after_sha256": "98a4e7b992ace82dcc12badabf81c742f28ab5e9682f9471db4c20d1244ead95",
       "needed_before": [
         "libbinder.so",
         "libc.so",
@@ -111,6 +123,7 @@
         "libutils.so"
       ],
       "needed_after": [
+        "libshim_region.so",
         "libshim_atomic.so",
         "libutilscallstack.so",
         "libbinder.so",
@@ -131,7 +144,17 @@
         "libui.so",
         "libutils.so"
       ],
-      "reason": "CallStack moved from libutils to libutilscallstack on newer Android."
+      "reason": "CallStack moved from libutils to libutilscallstack on newer Android. Use the legacy Region layout for the stock Mali driver's inline accesses.",
+      "rename_dynamic_symbols": {
+        "_ZN7android6RegionC1Ev": "legacy_region_init",
+        "_ZN7android6RegionD1Ev": "legacy_region_destroy",
+        "_ZN7android6Region3setEjj": "legacy_region_set",
+        "_ZN7android6Region5clearEv": "legacy_region_clear",
+        "_ZN7android6Region6orSelfERKNS_4RectE": "legacy_region_union",
+        "_ZN7android6Region12subtractSelfERKNS_4RectE": "legacy_region_subtract",
+        "_ZNK7android6Region8getArrayEPm": "legacy_region_get_array"
+      },
+      "page_size": 65536
     },
     {
       "path": "vendor/lib64/libgpu_aux.so",
@@ -170,7 +193,7 @@
         "libmtk_ims_bionic.so"
       ],
       "before_sha256": "eafc4468dcd0d242c469897be0a90e6fc102aef1b27cc3333d2d1868d0f189ef",
-      "after_sha256": "a956b1f0a540a36472a1d563561d66308f4280ac873d948e3b63bc74c9355cfe",
+      "after_sha256": "47efadb036d9dfb0bbe6139b7ac5fecadae64ab237a58b31bd5350f0a50acc17",
       "needed_before": [
         "libc.so",
         "libcrypto.so",
@@ -192,10 +215,13 @@
         "libhardware.so",
         "libhardware_legacy.so",
         "libm.so",
-        "libnetd_client.so",
+        "libmtk_ims_netd.so",
         "libnetutils.so",
         "libstdc++.so"
-      ]
+      ],
+      "replace_needed": {
+        "libnetd_client.so": "libmtk_ims_netd.so"
+      }
     },
     {
       "path": "vendor/bin/volte_ua",
@@ -598,7 +624,7 @@
         "mtkui.so"
       ],
       "before_sha256": "9b1f0af3e9ef91ea21e472d21a2621af97300efcb63a5cfcfcd644d9c398df9e",
-      "after_sha256": "c025e01ba04349505f8cccea293ad3a9ee1f6a7ea8a288d3615a890ae75c70f5",
+      "after_sha256": "11dd39d131c58f0bbaf2d1465281b138a0aee4c7ad3b0d7e0b20c50afe0748cb",
       "needed_before": [
         "libCustomFeature.so",
         "libEGL.so",
@@ -652,7 +678,6 @@
         "libJpgEncPipe.so",
         "libOppoCamera.so",
         "libaed.so",
-        "libandroid.so",
         "libbinder.so",
         "libc.so",
         "libcam.camnode.so",
@@ -690,9 +715,10 @@
         "libutils.so"
       ],
       "remove_needed": [
-        "libskia.so"
+        "libskia.so",
+        "libandroid.so"
       ],
-      "reason": "Optional camera perf hints use libshim_perf; remove unused Skia and fix HDR self-reference teardown ordering.",
+      "reason": "Optional camera perf hints use libshim_perf; remove unused Skia and fix HDR self-reference teardown ordering. Drop libandroid.so, which exports none of this blob's imports.",
       "replace_needed": {
         "libperfservicenative.so": "libshim_perf.so"
       },
@@ -703,15 +729,19 @@
           "after": "256010b1214615f03dfd",
           "reason": "Publish the new HDR strong pointer before releasing the old one to prevent recursive destruction"
         }
-      ]
+      ],
+      "rename_dynamic_symbols": {
+        "_ZN7android6Thread3runEPKcij": "legacy_camera_thread_run"
+      }
     },
     {
       "path": "vendor/lib/libcam.camnode.so",
       "add_needed": [
-        "mtkui.so"
+        "mtkui.so",
+        "libshim_graphic_buffer.so"
       ],
       "before_sha256": "9b12a23911b1d83a4c43dfe428707af496f36db70a0a1154cddbf91881e69248",
-      "after_sha256": "e1bed4ceecef9bee964f4bcf04b88f92b576e9dff0329a4407902e587adf80ec",
+      "after_sha256": "e8b720be035aa1e6bef8abbabd92dcf4e0307123787cd96fd22c919eb59c2f4c",
       "needed_before": [
         "libaed.so",
         "libc.so",
@@ -741,6 +771,7 @@
       ],
       "needed_after": [
         "mtkui.so",
+        "libshim_graphic_buffer.so",
         "libaed.so",
         "libc.so",
         "libcam.halsensor.so",
@@ -772,16 +803,20 @@
           "offset": 346574,
           "before": "8020",
           "after": "a020",
-          "reason": "Allocate the complete 160-byte Q GraphicBuffer for GPU warp buffers, avoiding delayed heap corruption"
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         },
         {
           "offset": 347574,
           "before": "8020",
           "after": "a020",
-          "reason": "Allocate the complete 160-byte Q GraphicBuffer for GPU warp buffers, avoiding delayed heap corruption"
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         }
       ],
-      "reason": "Legacy GraphicBuffer constructors and both GPU buffer allocations use the Android 10 object size."
+      "reason": "Legacy GraphicBuffer constructors and both GPU buffer allocations use the Android 10 object size.",
+      "rename_dynamic_symbols": {
+        "_Znwj": "legacy_camera_operator_new",
+        "_ZN7android6Thread3runEPKcij": "legacy_camera_thread_run"
+      }
     },
     {
       "path": "vendor/lib/libcam.camshot.so",
@@ -837,10 +872,11 @@
     {
       "path": "vendor/lib/libcam.client.so",
       "add_needed": [
-        "mtkui.so"
+        "mtkui.so",
+        "libshim_graphic_buffer.so"
       ],
       "before_sha256": "57669f6c0940b6c868be174e7b735ec608802eec509905bcee2c68e44c5db142",
-      "after_sha256": "26e584a6d0dc6bab88a6798ace17b8a296b06c1190e3d13e7ed09305d9f51688",
+      "after_sha256": "d7f0139737ecca28d19e256668f556dd4e50b8bd2530a8a829032a8c12c340af",
       "needed_before": [
         "libCustomFeature.so",
         "libJpgEncPipe.so",
@@ -873,6 +909,7 @@
       ],
       "needed_after": [
         "mtkui.so",
+        "libshim_graphic_buffer.so",
         "libCustomFeature.so",
         "libJpgEncPipe.so",
         "libOppoCamera.so",
@@ -907,9 +944,13 @@
           "offset": 149980,
           "before": "8020",
           "after": "a020",
-          "reason": "Allocate the 160-byte Android 10 GraphicBuffer object."
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         }
-      ]
+      ],
+      "rename_dynamic_symbols": {
+        "_Znwj": "legacy_camera_operator_new",
+        "_ZN7android6Thread3runEPKcij": "legacy_camera_thread_run"
+      }
     },
     {
       "path": "vendor/lib/libcam.device1.so",
@@ -1170,7 +1211,7 @@
         "mtkui.so"
       ],
       "before_sha256": "405cec8a83ab8f86046e7454d19784e23ca9a0c6c6900900a70f5ad48751bf8b",
-      "after_sha256": "d44514d40eb9ebb717a3370de17f464f6838b7bf42f33d62991ed0bb230fdfeb",
+      "after_sha256": "74fd4bd7ccfb8d329fa2ff5a11723e8511a69641a01f2116d950595bad2b309f",
       "needed_before": [
         "libbinder.so",
         "libc.so",
@@ -1205,7 +1246,10 @@
         "libstlport.so",
         "libui.so",
         "libutils.so"
-      ]
+      ],
+      "rename_dynamic_symbols": {
+        "_ZN7android6Thread3runEPKcij": "legacy_camera_thread_run"
+      }
     },
     {
       "path": "vendor/lib/libcam.utils.cpuctrl.so",
@@ -1235,10 +1279,11 @@
     {
       "path": "vendor/lib/libcam.utils.sensorlistener.so",
       "add_needed": [
+        "libshim_camera_sensor.so",
         "mtkui.so"
       ],
       "before_sha256": "3eac5653ffa3f5951b8d3422f443559f24535f8401b1e6574bdfd712e48bd98b",
-      "after_sha256": "0609107e7f611d8673de124b9eb7adb91cde8f5aef9796ad2b79ac224ffc8123",
+      "after_sha256": "2a1e794dbf4b5343dda9f609c01ad6967c05363ad60a011e9a63ad333a3bea76",
       "needed_before": [
         "liblog.so",
         "libutils.so",
@@ -1251,6 +1296,7 @@
         "libm.so"
       ],
       "needed_after": [
+        "libshim_camera_sensor.so",
         "mtkui.so",
         "liblog.so",
         "libutils.so",
@@ -1261,6 +1307,18 @@
         "libdl.so",
         "libc.so",
         "libm.so"
+      ],
+      "reason": "The legacy camera listener uses the vendor-safe sensor service shim for HAL1 events.",
+      "rename_dynamic_symbols": {
+        "_ZN7android6Thread3runEPKcij": "legacy_camera_thread_run"
+      },
+      "byte_patches": [
+        {
+          "offset": 10650,
+          "before": "7020",
+          "after": "8820",
+          "reason": "Allocate the 136-byte platform Looper before calling its 32-bit constructor."
+        }
       ]
     },
     {
@@ -1269,7 +1327,7 @@
         "mtkui.so"
       ],
       "before_sha256": "f92a647f09081c76cb2588700cfebec32d7af35583497ce4dd5fba8d750b0e06",
-      "after_sha256": "a4ece404401109448eac491d5aa40e012817a338499e9a6738393f2e180b4cb6",
+      "after_sha256": "4300a10c81ce4bcb684ed4974ae84b9b90aa8b5670370fcbf625ac17953f4473",
       "needed_before": [
         "libc.so",
         "libcam.metadata.so",
@@ -1296,7 +1354,10 @@
         "libmtk_mmutils.so",
         "libstdc++.so",
         "libutils.so"
-      ]
+      ],
+      "rename_dynamic_symbols": {
+        "_ZN7android6Thread3runEPKcij": "legacy_camera_thread_run"
+      }
     },
     {
       "path": "vendor/lib/libcam3_hwnode.so",
@@ -1304,7 +1365,7 @@
         "mtkui.so"
       ],
       "before_sha256": "c0e58540e77458b66f0839d21f77ee8bdf3cdde964d9b5264c12ed2ba26d4367",
-      "after_sha256": "5f797e695ae91dafc30f4409c6194acc2fa16413526dd14f0932e92faa506296",
+      "after_sha256": "4746e79c8c4aa6eea964a7c280ff87125dea076359067f62bf4c53ca976babe0",
       "needed_before": [
         "libc.so",
         "libcam.exif.v3.so",
@@ -1351,7 +1412,10 @@
         "libstdc++.so",
         "libstlport.so",
         "libutils.so"
-      ]
+      ],
+      "rename_dynamic_symbols": {
+        "_ZN7android6Thread3runEPKcij": "legacy_camera_thread_run"
+      }
     },
     {
       "path": "vendor/lib/libcam3_hwpipeline.so",
@@ -1359,7 +1423,7 @@
         "mtkui.so"
       ],
       "before_sha256": "5d2934e400176c75be2766219f9e9a506b7cfae248b14dbcd3a6f9614577f0b3",
-      "after_sha256": "2ae1614f27ef346dd1619be7e37df088dc74c6c01e85d03cfa68dafb917fc7ac",
+      "after_sha256": "e2427057517229dfeede050318aa3954e9b20350a2201b8b263602502c3aa2e0",
       "needed_before": [
         "libbwc.so",
         "libc.so",
@@ -1396,7 +1460,10 @@
         "libm.so",
         "libstdc++.so",
         "libutils.so"
-      ]
+      ],
+      "rename_dynamic_symbols": {
+        "_ZN7android6Thread3runEPKcij": "legacy_camera_thread_run"
+      }
     },
     {
       "path": "vendor/lib/libcam3_pipeline.so",
@@ -1435,7 +1502,7 @@
         "mtkui.so"
       ],
       "before_sha256": "7d90bbb95ad17255c41f0f39e828d06677cdd0b0252d734b354381cf5aed53d3",
-      "after_sha256": "716b6d29751fe791d5a57104308a078eee654a7cde1e331746129626ecf7a5e1",
+      "after_sha256": "0e8c444bf2fc5e4b9fc631f0e970bce2cdb1b2afa9de0822fbb4ee5ec2511611",
       "needed_before": [
         "libc.so",
         "libcam.metadata.so",
@@ -1456,16 +1523,20 @@
         "libm.so",
         "libstdc++.so",
         "libutils.so"
-      ]
+      ],
+      "rename_dynamic_symbols": {
+        "_ZN7android6Thread3runEPKcij": "legacy_camera_thread_run"
+      }
     },
     {
       "path": "vendor/lib/libcam_utils.so",
       "add_needed": [
         "mtkui.so",
-        "libutilscallstack.so"
+        "libutilscallstack.so",
+        "libshim_graphic_buffer.so"
       ],
       "before_sha256": "a7c8404f0e164f201de5cd3a7f1b4394c1904901f65c69fb6724388273ac0485",
-      "after_sha256": "db7bdd544af4fb352aa13ea5916748b56115c07924f22c02fd293d7ec70046af",
+      "after_sha256": "faa6fd09b53395b1f96545c8ce21490596f91f82295b3424debd126f488f814b",
       "needed_before": [
         "libaed.so",
         "libc.so",
@@ -1489,6 +1560,7 @@
       "needed_after": [
         "mtkui.so",
         "libutilscallstack.so",
+        "libshim_graphic_buffer.so",
         "libaed.so",
         "libc.so",
         "libcamera_client.so",
@@ -1514,15 +1586,18 @@
           "offset": 81530,
           "before": "8020",
           "after": "a020",
-          "reason": "Allocate the 160-byte Android 10 GraphicBuffer object; audited constructor call site"
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         },
         {
           "offset": 86246,
           "before": "8020",
           "after": "a020",
-          "reason": "Allocate the 160-byte Android 10 GraphicBuffer object; audited constructor call site"
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         }
-      ]
+      ],
+      "rename_dynamic_symbols": {
+        "_Znwj": "legacy_camera_operator_new"
+      }
     },
     {
       "path": "vendor/lib/libcamdrv.so",
@@ -1728,7 +1803,7 @@
         "mtkui.so"
       ],
       "before_sha256": "2ee7958e94a2dab3bd229ae3cff29be3823ab068811587cb3567f377cbb9c512",
-      "after_sha256": "9251e6c88d6f4ca1a461b41bec91b9441e0abe9ed609d55a84f82adcdd713453",
+      "after_sha256": "11364c373fcf4d85cf6bbaaeb1481db415d44c4f298b52eebf26e38bfd8edf91",
       "needed_before": [
         "libc.so",
         "libcam.hal3a.v3.so",
@@ -1756,10 +1831,14 @@
         "libcutils.so",
         "libfeatureio.so",
         "libm.so",
-        "libperfservicenative.so",
+        "libshim_perf.so",
         "libstdc++.so",
         "libutils.so"
-      ]
+      ],
+      "replace_needed": {
+        "libperfservicenative.so": "libshim_perf.so"
+      },
+      "reason": "Optional HDR performance hints use the legacy camera perf shim."
     },
     {
       "path": "vendor/lib/libimageio.so",
@@ -1830,10 +1909,11 @@
     {
       "path": "vendor/lib/libmmsdkservice.feature.so",
       "add_needed": [
-        "mtkui.so"
+        "mtkui.so",
+        "libshim_graphic_buffer.so"
       ],
       "before_sha256": "0c59d62515c89f75b599829248b78ed6b59ec1bb2d8df1c7d5e5e9ead11eda12",
-      "after_sha256": "92836ff6575b8542014feab2822d74c0eaf03b2d9a1d7682697f4f1d8a5e5e98",
+      "after_sha256": "687de072c943616ae0a035cda0a3f87bbc231fa488ccbe04c35e3d2ec967722e",
       "needed_before": [
         "libcam.sdkclient.so",
         "libcam_utils.so",
@@ -1851,6 +1931,7 @@
         "libm.so"
       ],
       "needed_after": [
+        "libshim_graphic_buffer.so",
         "libcam.sdkclient.so",
         "libcam_utils.so",
         "mtklog.so",
@@ -1871,15 +1952,18 @@
           "offset": 94708,
           "before": "8820",
           "after": "a020",
-          "reason": "Allocate the 160-byte Android 10 GraphicBuffer object; audited constructor call site"
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         },
         {
           "offset": 107588,
           "before": "8820",
           "after": "a020",
-          "reason": "Allocate the 160-byte Android 10 GraphicBuffer object; audited constructor call site"
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         }
-      ]
+      ],
+      "rename_dynamic_symbols": {
+        "_Znwj": "legacy_camera_operator_new"
+      }
     },
     {
       "path": "vendor/lib/libmmsdkservice.so",
@@ -1923,10 +2007,11 @@
     {
       "path": "vendor/lib/libmtk_mmutils.so",
       "add_needed": [
-        "mtkui.so"
+        "mtkui.so",
+        "libshim_graphic_buffer.so"
       ],
       "before_sha256": "3accf128d878ea16fd6e2878f18fa53f93913d921225f9da54745f62c16817a9",
-      "after_sha256": "d61c28b0ebccf27e6c88b3f76e432d691b0a3f9442a455d4c78e7ff524ec0ed0",
+      "after_sha256": "ba4574ac1e764adfda0079e64b86542a6d98bc822a750e39fc370ce92dba413c",
       "needed_before": [
         "libgralloc_extra.so",
         "liblog.so",
@@ -1940,6 +2025,7 @@
       ],
       "needed_after": [
         "mtkui.so",
+        "libshim_graphic_buffer.so",
         "libgralloc_extra.so",
         "liblog.so",
         "libutils.so",
@@ -1955,9 +2041,12 @@
           "offset": 7002,
           "before": "8820",
           "after": "a020",
-          "reason": "Allocate the 160-byte Android 10 GraphicBuffer object; audited constructor call site"
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         }
-      ]
+      ],
+      "rename_dynamic_symbols": {
+        "_Znwj": "legacy_camera_operator_new"
+      }
     },
     {
       "path": "vendor/lib/libpqservice.so",
@@ -2022,10 +2111,11 @@
     {
       "path": "vendor/lib/libMtkOmxVenc.so",
       "add_needed": [
-        "mtkui.so"
+        "mtkui.so",
+        "libshim_graphic_buffer.so"
       ],
       "before_sha256": "d8eb5e61f86036397ae84413a183bd3ad59cc465c1ed181fdf1c0759519b98e7",
-      "after_sha256": "f2423065624573604324290745ec8465efd8c157f95365d4ecfa92a861ba8f4c",
+      "after_sha256": "9805bc641e18023ac994c260701acfd045212af8d245c7575e931c342070a543",
       "needed_before": [
         "libbinder.so",
         "libutils.so",
@@ -2045,6 +2135,7 @@
       ],
       "needed_after": [
         "mtkui.so",
+        "libshim_graphic_buffer.so",
         "libbinder.so",
         "libutils.so",
         "libcutils.so",
@@ -2066,15 +2157,19 @@
           "offset": 69970,
           "before": "4ff08800",
           "after": "4ff0a000",
-          "reason": "Allocate the 160-byte Android 10 GraphicBuffer object."
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         },
         {
           "offset": 81302,
           "before": "8820",
           "after": "a020",
-          "reason": "Allocate the 160-byte Android 10 GraphicBuffer object."
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         }
-      ]
+      ],
+      "rename_dynamic_symbols": {
+        "_Znwj": "legacy_camera_operator_new",
+        "_ZnwjRKSt9nothrow_t": "legacy_camera_operator_new_nothrow"
+      }
     },
     {
       "path": "vendor/lib/libaudiocomponentengine.so",
@@ -2097,13 +2192,12 @@
         "libc.so",
         "libm.so"
       ],
-      "reason": "CallStack moved from libutils to libutilscallstack on newer Android.",
-      "after_sha256": "8c954ffbc87859222874adf8622e9dc00aa99d76d91fd4acbe221992c0329aac",
+      "reason": "CallStack moved from libutils to libutilscallstack on newer Android. Drop the unused ART-private libnativehelper dependency from the vendor audio library.",
+      "after_sha256": "3a4814655a8466bee7473634d1f1d727375a83493e001a1f0e5bf1c243a934ef",
       "needed_after": [
         "libutilscallstack.so",
         "libaudiocompensationfilter.so",
         "libnvram.so",
-        "libnativehelper.so",
         "libcutils.so",
         "libutils.so",
         "libblisrc32.so",
@@ -2114,6 +2208,9 @@
         "libdl.so",
         "libc.so",
         "libm.so"
+      ],
+      "remove_needed": [
+        "libnativehelper.so"
       ]
     },
     {
@@ -2211,13 +2308,12 @@
         "libc.so",
         "libm.so"
       ],
-      "reason": "CallStack moved from libutils to libutilscallstack on newer Android.",
-      "after_sha256": "8d6dd42f423f2991c3f4ca1c9e1a40debdcc0979a71bcd548afc0e706d6b6b4f",
+      "reason": "CallStack moved from libutils to libutilscallstack on newer Android. Drop the unused ART-private libnativehelper dependency from the vendor audio library.",
+      "after_sha256": "cc2dd013083d327914a271ef7134f0563d3498cc7311b1f49aad8b89c706ff2d",
       "needed_after": [
         "libutilscallstack.so",
         "libaudiocompensationfilter.so",
         "libnvram.so",
-        "libnativehelper.so",
         "libcutils.so",
         "libutils.so",
         "libblisrc32.so",
@@ -2228,6 +2324,9 @@
         "libdl.so",
         "libc.so",
         "libm.so"
+      ],
+      "remove_needed": [
+        "libnativehelper.so"
       ]
     },
     {
@@ -2656,7 +2755,7 @@
       "remove_needed": [
         "libskia.so"
       ],
-      "after_sha256": "ef5a8439ab769e716f729437ac2910b52abf081218377c67592b6928239a45b2",
+      "after_sha256": "685c9a793ccd95f217fc924cb5531401339993e90caa447c5ddd02523d9bbfb5",
       "needed_after": [
         "libbinder.so",
         "libmedia.so",
@@ -2666,19 +2765,22 @@
         "libgui.so",
         "libstagefright.so",
         "libstagefright_foundation.so",
-        "libnetd_client.so",
+        "libmtk_ims_netd.so",
         "libc++.so",
         "libdl.so",
         "libc.so",
         "libm.so"
       ],
-      "reason": "Unused Skia dependency: no Skia imports"
+      "reason": "Unused Skia dependency: no Skia imports",
+      "replace_needed": {
+        "libnetd_client.so": "libmtk_ims_netd.so"
+      }
     },
     {
       "path": "vendor/lib64/librilmtk.so",
       "add_needed": [],
       "before_sha256": "edaba0959bfab34a502e7f64e90592202305753c66839f942653086c169b1ac9",
-      "after_sha256": "d98f08eced16e16b6bc7b273752b7dd43036a6dc1d99d7f131f4e76fb6e912e9",
+      "after_sha256": "3e5140a844d093a6f3c30879f19380e58cea63e609b0cb31e8a09a467dcbe20d",
       "needed_before": [
         "mtklog.so",
         "libutils.so",
@@ -3532,6 +3634,12 @@
           "before": "12",
           "after": "16",
           "reason": "Unwind saved register for frame 0x20780"
+        },
+        {
+          "offset": 244700,
+          "before": "03000000",
+          "after": "0a000000",
+          "reason": "Set .dynsym sh_info to the first non-local symbol for LLD"
         }
       ]
     },
@@ -3557,7 +3665,7 @@
         "libcutils.so",
         "libutils.so",
         "libnetutils.so",
-        "libril.so",
+        "libril-mtk-legacy.so",
         "librilutils.so",
         "libaed.so",
         "libmal.so",
@@ -3579,10 +3687,19 @@
           "before": "63e02d91",
           "after": "83e22d91",
           "reason": "Use the existing x20 rodata page for the unchanged diagnostic format"
+        },
+        {
+          "offset": 839420,
+          "before": "03000000",
+          "after": "0a000000",
+          "reason": "Set .dynsym sh_info to the first non-local symbol for LLD"
         }
       ],
-      "after_sha256": "2c3ee8b1d257a3fbabc230464bbceaf71c7a83134ca41dee729029ec26668a70",
-      "reason": "Check the AT+ESSP response before logging its fields; preserve the native error handling."
+      "after_sha256": "1d4cd8afffd994a4702ea82c0c300b6d5c1628b4371c1abcc7a31e01c6fc14f2",
+      "reason": "Check the AT+ESSP response before logging its fields; preserve the native error handling.",
+      "replace_needed": {
+        "libril.so": "libril-mtk-legacy.so"
+      }
     },
     {
       "path": "vendor/lib/libmal_simmngr.so",
@@ -3773,7 +3890,9 @@
     },
     {
       "path": "vendor/lib/libeffecthal.base.so",
-      "add_needed": [],
+      "add_needed": [
+        "libshim_graphic_buffer.so"
+      ],
       "before_sha256": "2d7878a2e4660041a60f852edf036edfef632c316a980cee36147bf21b168575",
       "needed_before": [
         "liblog.so",
@@ -3790,6 +3909,7 @@
         "libm.so"
       ],
       "needed_after": [
+        "libshim_graphic_buffer.so",
         "liblog.so",
         "libutils.so",
         "libcutils.so",
@@ -3808,20 +3928,25 @@
           "offset": 86382,
           "before": "8820",
           "after": "a020",
-          "reason": "Allocate the 160-byte Android 10 GraphicBuffer object; audited constructor call site"
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         },
         {
           "offset": 88312,
           "before": "8820",
           "after": "a020",
-          "reason": "Allocate the 160-byte Android 10 GraphicBuffer object; audited constructor call site"
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         }
       ],
-      "after_sha256": "b1aa0fcbf0be23ffb8826177cfe76d8cb7c70efc937ecb8b0315cfd5679acb66"
+      "after_sha256": "bb9e1b28375d0f3e72bda1d7132415603d338d7f0bea671ec27b041af8884ebb",
+      "rename_dynamic_symbols": {
+        "_Znwj": "legacy_camera_operator_new"
+      }
     },
     {
       "path": "vendor/lib/libgui_ext.so",
-      "add_needed": [],
+      "add_needed": [
+        "libshim_graphic_buffer.so"
+      ],
       "before_sha256": "58e48f49a2dce91489c73f1a28894f92494a5cc0b2f9501bad1cd34411542f1e",
       "needed_before": [
         "libutils.so",
@@ -3841,6 +3966,7 @@
         "libm.so"
       ],
       "needed_after": [
+        "libshim_graphic_buffer.so",
         "libutils.so",
         "libcutils.so",
         "libbinder.so",
@@ -3862,14 +3988,19 @@
           "offset": 46806,
           "before": "8820",
           "after": "a020",
-          "reason": "Allocate the 160-byte Android 10 GraphicBuffer object; audited constructor call site"
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         }
       ],
-      "after_sha256": "7f7cfb1dc3cf4891b49fc7f7f734563bef29336210beea15f01d5eef79d83256"
+      "after_sha256": "ffa67a7401af05ec331047fcd1bfa8b4df706f252158259bd639f91f974b8110",
+      "rename_dynamic_symbols": {
+        "_Znwj": "legacy_camera_operator_new"
+      }
     },
     {
       "path": "vendor/lib/libui_ext.so",
-      "add_needed": [],
+      "add_needed": [
+        "libshim_graphic_buffer.so"
+      ],
       "before_sha256": "d1cb1c12e5c137b9ed8fad0cb199bd159db9c80ebb1fda3ecdb2ad153ccfdd34",
       "needed_before": [
         "libutils.so",
@@ -3885,6 +4016,7 @@
         "libm.so"
       ],
       "needed_after": [
+        "libshim_graphic_buffer.so",
         "libutils.so",
         "libcutils.so",
         "libbinder.so",
@@ -3902,51 +4034,19 @@
           "offset": 21228,
           "before": "8820",
           "after": "a020",
-          "reason": "Allocate the 160-byte Android 10 GraphicBuffer object; audited constructor call site"
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         },
         {
           "offset": 21432,
           "before": "8820",
           "after": "a020",
-          "reason": "Allocate the 160-byte Android 10 GraphicBuffer object; audited constructor call site"
+          "reason": "Identify the legacy GraphicBuffer allocation for the vendor allocation shim."
         }
       ],
-      "after_sha256": "5a0ae1b87c26e56575f1d0cbab84f795ffb71f7f8df8355e4e899290757a538b"
-    },
-    {
-      "path": "vendor/bin/mtk_agpsd",
-      "add_needed": [],
-      "before_sha256": "c1fd6a519e60f4c7d8a4735094dbbb8bfcb80cfa921409b85231f640fd5bf12b",
-      "after_sha256": "b91fbc69cd9ca162f62f338239e5a47790e1dfc1b4b87f38af081dfa6c1e69fb",
-      "needed_before": [
-        "libcutils.so",
-        "libcrypto.so",
-        "libssl.so",
-        "libdl.so",
-        "libicuuc.so",
-        "libandroid.so",
-        "liblog.so",
-        "libc++.so",
-        "libc.so",
-        "libm.so"
-      ],
-      "needed_after": [
-        "libcutils.so",
-        "libcrypto.so",
-        "libssl.so",
-        "libdl.so",
-        "libicuuc.so",
-        "libandroid.so",
-        "liblog.so",
-        "libc++.so",
-        "libc.so",
-        "libm.so"
-      ],
+      "after_sha256": "54322fb437e93837926c5cc0ff4e7d845c918ec9056d25e8a38f84d1a2d0a984",
       "rename_dynamic_symbols": {
-        "SSLv3_client_method": "TLS_client_method",
-        "SSLv3_server_method": "TLS_server_method"
-      },
-      "reason": "Use the platform TLS methods for removed SSLv3 imports. No legacy SSL library, disabled verification, or global symbol shim is introduced."
+        "_Znwj": "legacy_camera_operator_new"
+      }
     },
     {
       "path": "vendor/lib/libmnl.so",
@@ -3988,7 +4088,7 @@
       "path": "vendor/lib/hw/audio.primary.mt6755.so",
       "add_needed": [],
       "before_sha256": "63bac3d7c95ac4988f8291ff5ab7c91ba525a5e7c4bb3400726ec42b7ddc81e5",
-      "after_sha256": "79504f3970cd03c9ecbff8d7aa73f18d77b05592be19a7292843df041c25f310",
+      "after_sha256": "ed8cc601933cdc59dc0a3961e3485fb8157f64dc6f528374a7d029debea2b9ef",
       "needed_before": [
         "libmedia.so",
         "libcutils.so",
@@ -4009,7 +4109,7 @@
         "libm.so"
       ],
       "needed_after": [
-        "libmedia.so",
+        "mtkc.so",
         "libcutils.so",
         "libutils.so",
         "libhardware_legacy.so",
@@ -4034,13 +4134,16 @@
           "after": "f0482de910d04de21cc703e30cc080e000108ce534208ce52c308ce5101a00ee0e0af2ee020052e304005213050052130900001a0251c3e3020113e37060a0030860a013060015e10200000a016045e2060015e10000000a0c0af1ee200a20eec00abcfe101a10ee30108ce503c0a0e10230a0e10c20a0e14e01ffeb0000a0e310d08de2f088bde8",
           "reason": "Convert normalized voice volume to the active MTK gain table index, cache the index for speech-band changes, then call the existing gain setter"
         }
-      ]
+      ],
+      "replace_needed": {
+        "libmedia.so": "mtkc.so"
+      }
     },
     {
       "path": "vendor/lib64/hw/audio.primary.mt6755.so",
       "add_needed": [],
       "before_sha256": "2a1abba3df3753df02f5078a1f6412b1d0729bdce229f9a2192b5e5f687452ef",
-      "after_sha256": "c0b4f857275c17879792f1ae83a37609049629764ca7c35a41e34a4063228444",
+      "after_sha256": "0e1b8c4808e0b3c81512eafb4de1e968bbb851fd99f4a6db8771c4618341ccd9",
       "needed_before": [
         "libmedia.so",
         "libcutils.so",
@@ -4061,7 +4164,7 @@
         "libm.so"
       ],
       "needed_after": [
-        "libmedia.so",
+        "mtkc.so",
         "libcutils.so",
         "libutils.so",
         "libhardware_legacy.so",
@@ -4086,7 +4189,10 @@
           "after": "e923bc6df65701a9f44f02a9fd7b03a9fdc30091007838bd01ac38b902a438b9e303012a01d0251e7f0800716418447a6418457a6101005448780012090500511f01096ac1000054c90180525f00007129a59f1a1f0d096a410000540190231e0008211e0100241e01a838b9da22ff97fd7b43a9e0031f2af44f42a9f65741a9e923c46cc0035fd6",
           "reason": "Convert normalized voice volume to the active MTK gain table index, cache the index for speech-band changes, then call the existing gain setter"
         }
-      ]
+      ],
+      "replace_needed": {
+        "libmedia.so": "mtkc.so"
+      }
     },
     {
       "path": "vendor/bin/nfcstackp",
@@ -4158,6 +4264,655 @@
         "libm.so",
         "libstdc++.so"
       ]
+    },
+    {
+      "path": "vendor/lib/libmtkjpeg.so",
+      "add_needed": [],
+      "clear_symbol_versions": [
+        "__pthread_gettid"
+      ],
+      "rename_dynamic_symbols": {
+        "__pthread_gettid": "pthread_gettid_np"
+      },
+      "before_sha256": "9e43ddd849bd6235b2f7492b37f9cf121c136591bfce8ed763799bc32fc1961e",
+      "after_sha256": "f043431ffd30233f611a525a59a6585b1cc133d5bd364cf59445145e08db5f0c",
+      "needed_before": [
+        "libcutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "needed_after": [
+        "libcutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ]
+    },
+    {
+      "path": "vendor/lib/mtk-ril.so",
+      "add_needed": [],
+      "before_sha256": "2d70f7bfb982cf1d3d4180366f4004c198aebe7022d2955c2701bf17f390ccf3",
+      "needed_before": [
+        "libcutils.so",
+        "libutils.so",
+        "libnetutils.so",
+        "libril.so.",
+        "librilutils.so",
+        "libaed.so",
+        "libmal.so",
+        "libmdfx.so",
+        "libc++.so",
+        "libdl.so",
+        "mtkc.so",
+        "libm.so"
+      ],
+      "replace_needed": {
+        "libril.so.": "libril-mtk-legacy.so"
+      },
+      "needed_after": [
+        "libcutils.so",
+        "libutils.so",
+        "libnetutils.so",
+        "libril-mtk-legacy.so",
+        "librilutils.so",
+        "libaed.so",
+        "libmal.so",
+        "libmdfx.so",
+        "libc++.so",
+        "libdl.so",
+        "mtkc.so",
+        "libm.so"
+      ],
+      "after_sha256": "0f04596af723016716e59c093befa4273f4847eecbb8a3ffed1a6c9774c6da15",
+      "rename_dynamic_symbols": {
+        "RIL_myProxyIdByThreadh": "RIL_myProxyIdByThread"
+      }
+    },
+    {
+      "path": "vendor/lib/libaudio_param_parser.so",
+      "add_needed": [],
+      "before_sha256": "abbaee8499146f11644dab6a7f6848943674e21e17957a935a7a5cad9419f87c",
+      "after_sha256": "6cb9b2293db9ac44a0441f48e5d76b8dd7c44dbbe2f98d809653ae4bb7b1232c",
+      "needed_before": [
+        "libicuuc.so",
+        "libutils.so",
+        "libcutils.so",
+        "libbinder.so",
+        "libmedia.so",
+        "libaudiocustparam.so",
+        "libxml2.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "needed_after": [
+        "libutils.so",
+        "libcutils.so",
+        "libbinder.so",
+        "libshim_audio_params.so",
+        "libaudiocustparam.so",
+        "libxml2.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "remove_needed": [
+        "libicuuc.so"
+      ],
+      "replace_needed": {
+        "libmedia.so": "libshim_audio_params.so"
+      },
+      "reason": "The XML parser has no direct ICU imports and uses packaged tuning with the legacy AudioSystem calls scoped to a shim."
+    },
+    {
+      "path": "vendor/lib64/libaudio_param_parser.so",
+      "add_needed": [],
+      "before_sha256": "9a763dd4ea0d227eb5a535531ffe6d722eb2f796e3cac804f99c8d82531f5be4",
+      "after_sha256": "bfbcbc642de47c34cfdd232adecb932d4a26241b1efad2b08ef23389ced5dfda",
+      "needed_before": [
+        "libicuuc.so",
+        "libutils.so",
+        "libcutils.so",
+        "libbinder.so",
+        "libmedia.so",
+        "libaudiocustparam.so",
+        "libxml2.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "needed_after": [
+        "libutils.so",
+        "libcutils.so",
+        "libbinder.so",
+        "libshim_audio_params.so",
+        "libaudiocustparam.so",
+        "libxml2.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "remove_needed": [
+        "libicuuc.so"
+      ],
+      "replace_needed": {
+        "libmedia.so": "libshim_audio_params.so"
+      },
+      "reason": "The XML parser has no direct ICU imports and uses packaged tuning with the legacy AudioSystem calls scoped to a shim."
+    },
+    {
+      "path": "vendor/lib/libmatv_cust.so",
+      "add_needed": [],
+      "before_sha256": "ae87e3842bd0804255ef3eabcd0980e54291e8e13dfb90710e056a4dff9d86e0",
+      "needed_before": [
+        "libnativehelper.so",
+        "libcutils.so",
+        "libutils.so",
+        "libbinder.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "needed_after": [
+        "libcutils.so",
+        "libutils.so",
+        "libbinder.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "remove_needed": [
+        "libnativehelper.so"
+      ],
+      "reason": "The camera MATV library has no Java or JNI imports.",
+      "after_sha256": "2ba78bc325d5e466aebf1a66d75b340add66a9fc64de945f3d22f0e0a2175446"
+    },
+    {
+      "path": "vendor/lib/libaudiocompensationfilter.so",
+      "before_sha256": "15683831283aa25e3f503399d923bc07e46e0c4e007bffaad6cbecdedbb0ac31",
+      "after_sha256": "d8195d5c9ba48b3437dad7a97c56bace1964ba63632d6e6a22fb5a3c40a1d59d",
+      "add_needed": [],
+      "remove_needed": [
+        "libnativehelper.so"
+      ],
+      "replace_needed": {
+        "libmedia.so": "libshim_audio_params.so"
+      },
+      "needed_before": [
+        "libcustom_nvram.so",
+        "libnvram.so",
+        "libnativehelper.so",
+        "libcutils.so",
+        "libutils.so",
+        "libaudiocustparam.so",
+        "libmedia.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "needed_after": [
+        "libcustom_nvram.so",
+        "libnvram.so",
+        "libcutils.so",
+        "libutils.so",
+        "libaudiocustparam.so",
+        "libshim_audio_params.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "reason": "Keep the original compensation filter in the vendor namespace. Its only AudioSystem import is the stock engineering setParameters hook."
+    },
+    {
+      "path": "vendor/lib64/libaudiocompensationfilter.so",
+      "before_sha256": "6ff6c97990c3bbf224d425de7ea3118adba9f3d14321d2a37d82bafe99ad5f63",
+      "after_sha256": "76b97426a62ad41f1dc14510f1f8f3d412d6a4618a7fce1fd7d23db98e5be54f",
+      "add_needed": [],
+      "remove_needed": [
+        "libnativehelper.so"
+      ],
+      "replace_needed": {
+        "libmedia.so": "libshim_audio_params.so"
+      },
+      "needed_before": [
+        "libcustom_nvram.so",
+        "libnvram.so",
+        "libnativehelper.so",
+        "libcutils.so",
+        "libutils.so",
+        "libaudiocustparam.so",
+        "libmedia.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "needed_after": [
+        "libcustom_nvram.so",
+        "libnvram.so",
+        "libcutils.so",
+        "libutils.so",
+        "libaudiocustparam.so",
+        "libshim_audio_params.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "reason": "Keep the original compensation filter in the vendor namespace. Its only AudioSystem import is the stock engineering setParameters hook."
+    },
+    {
+      "path": "vendor/lib/libblisrc32.so",
+      "before_sha256": "4ad86cc47a0f4040b65c8607e09e402e7843aa2d917937239ef50c99fd4a5238",
+      "needed_before": [
+        "libnativehelper.so",
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "add_needed": [],
+      "after_sha256": "fc60a3c7e1b281d45acb3afac14cf27a06a3459e7989d48d592c21b7955e1280",
+      "needed_after": [
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "remove_needed": [
+        "libnativehelper.so"
+      ],
+      "reason": "Drop libnativehelper.so, which exports none of this blob's imports."
+    },
+    {
+      "path": "vendor/lib/libbessound_hd_mtk.so",
+      "before_sha256": "a03ba0a5049a10dc70af815a83e2f3392343b70e770271c12315a5d401110267",
+      "needed_before": [
+        "libnativehelper.so",
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "add_needed": [],
+      "after_sha256": "a937244b1e1360c27687847e9ae3bff791c22c534d62077f502ccec9d81019a0",
+      "needed_after": [
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "remove_needed": [
+        "libnativehelper.so"
+      ],
+      "reason": "Drop libnativehelper.so, which exports none of this blob's imports."
+    },
+    {
+      "path": "vendor/lib/libmtklimiter.so",
+      "before_sha256": "9d824bba91c674c11005c8d62c97b2a129662e5409e08acb2b589977927713bd",
+      "needed_before": [
+        "libnativehelper.so",
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "add_needed": [],
+      "after_sha256": "58d9d385fbe0c755991c995847390d0d96e6775ec4ef2d74984f14abddd7f394",
+      "needed_after": [
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "remove_needed": [
+        "libnativehelper.so"
+      ],
+      "reason": "Drop libnativehelper.so, which exports none of this blob's imports."
+    },
+    {
+      "path": "vendor/lib/libmtkshifter.so",
+      "before_sha256": "1745ad27895ad00e2f1fa775d4c250f91dc81d298a15e00aec98955459956185",
+      "needed_before": [
+        "libnativehelper.so",
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "add_needed": [],
+      "after_sha256": "fc743bf17ac70e6a5c2b195e3aa5454197c6b49e89ae060c0c0f95c5c6d0501e",
+      "needed_after": [
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "remove_needed": [
+        "libnativehelper.so"
+      ],
+      "reason": "Drop libnativehelper.so, which exports none of this blob's imports."
+    },
+    {
+      "path": "vendor/lib64/libblisrc32.so",
+      "before_sha256": "a23324f271691bac18f651937ea46573c17ba9147469e80037bb29cc2b642bd6",
+      "needed_before": [
+        "libnativehelper.so",
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "add_needed": [],
+      "after_sha256": "20b8fba47f5ecb99eb3235738de687d9bb7eaf486418ac0a795f127ab4264483",
+      "needed_after": [
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "remove_needed": [
+        "libnativehelper.so"
+      ],
+      "reason": "Drop libnativehelper.so, which exports none of this blob's imports."
+    },
+    {
+      "path": "vendor/lib64/libbessound_hd_mtk.so",
+      "before_sha256": "6281b91593a919ac8eee0aee31313074a92f70df5f5073cb5065f93af74280cf",
+      "needed_before": [
+        "libnativehelper.so",
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "add_needed": [],
+      "after_sha256": "0ccee649186161045e4c203268f6ac1fdc95d3aa10ef16c2e7356b6c425943c8",
+      "needed_after": [
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "remove_needed": [
+        "libnativehelper.so"
+      ],
+      "reason": "Drop libnativehelper.so, which exports none of this blob's imports."
+    },
+    {
+      "path": "vendor/lib64/libmtklimiter.so",
+      "before_sha256": "c6df3d65c54a831b927347a58e397a49ae0a7165fe67aa0701df405319e813fe",
+      "needed_before": [
+        "libnativehelper.so",
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "add_needed": [],
+      "after_sha256": "57dc09a154ff1a1c134a7249c169dc9199b5bd175b803f690d70128e2e547ee3",
+      "needed_after": [
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "remove_needed": [
+        "libnativehelper.so"
+      ],
+      "reason": "Drop libnativehelper.so, which exports none of this blob's imports."
+    },
+    {
+      "path": "vendor/lib64/libmtkshifter.so",
+      "before_sha256": "5e1af708ad7624622b0061afb3069075b4af298043341a6f42c8d8bf49d2838e",
+      "needed_before": [
+        "libnativehelper.so",
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "add_needed": [],
+      "after_sha256": "df6fcdb17f68e9054651e16cdeba7b1ca30ecab32ed57add214eb69275b5d495",
+      "needed_after": [
+        "libcutils.so",
+        "libmtk_drvb.so",
+        "libutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "remove_needed": [
+        "libnativehelper.so"
+      ],
+      "reason": "Drop libnativehelper.so, which exports none of this blob's imports."
+    },
+    {
+      "path": "vendor/lib/libmtk_vt_service.so",
+      "add_needed": [
+        "libshim_ims_vt.so"
+      ],
+      "before_sha256": "b68a91b01fea72c80fdadbcb5bd6d2141999d87b074d18d9ff7ec36da97167ac",
+      "after_sha256": "1bfa2184557c4b5d569eecadaac069a17ee0d9c37b9bad1d01dc8acce4dfc3db",
+      "needed_before": [
+        "libc.so",
+        "libandroid_runtime.so",
+        "libbinder.so",
+        "libutils.so",
+        "libcutils.so",
+        "libnativehelper.so",
+        "libui.so",
+        "libgui.so",
+        "libmedia.so",
+        "libimsma.so",
+        "libvtmal.so",
+        "libsource.so",
+        "libimsma_rtp.so",
+        "libvt_avsync.so",
+        "libvt_socketbind.so",
+        "libmtk_vt_utils.so",
+        "libstagefright_foundation.so",
+        "libc++.so",
+        "libdl.so",
+        "libm.so",
+        "liblog.so"
+      ],
+      "needed_after": [
+        "libshim_ims_vt.so",
+        "libc.so",
+        "libandroid_runtime.so",
+        "libbinder.so",
+        "libutils.so",
+        "libcutils.so",
+        "libnativehelper.so",
+        "libui.so",
+        "libgui.so",
+        "libmedia.so",
+        "libimsma.so",
+        "libvtmal.so",
+        "libsource.so",
+        "libimsma_rtp.so",
+        "libvt_avsync.so",
+        "libvt_socketbind.so",
+        "libmtk_vt_utils.so",
+        "libstagefright_foundation.so",
+        "libc++.so",
+        "libdl.so",
+        "libm.so",
+        "liblog.so"
+      ],
+      "rename_dynamic_symbols": {
+        "_ZN7android13ToneGeneratorC1E19audio_stream_type_tfb": "legacy_vt_tone_create",
+        "_ZN7android13ToneGeneratorD1Ev": "legacy_vt_tone_destroy",
+        "_ZN7android13ToneGenerator9startToneENS0_9tone_typeEi": "legacy_vt_tone_start",
+        "_ZN7android13ToneGenerator8stopToneEv": "legacy_vt_tone_stop"
+      },
+      "reason": "Adapt the legacy VT-only ToneGenerator allocation to Android's audio client."
+    },
+    {
+      "path": "vendor/bin/pq",
+      "add_needed": [],
+      "remove_needed": [
+        "libgui.so"
+      ],
+      "before_sha256": "2ba8b7dd4bcc341c306f520db1301a6247e942b71cb2782655913033f1592a92",
+      "after_sha256": "8e6a35dd2358cfebc1049a13190e4f78f0ee8ded9f05a40062a513f472ce700f",
+      "needed_before": [
+        "libbinder.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "libgui.so",
+        "libm.so",
+        "libpq_cust.so",
+        "libpqservice.so",
+        "libstdc++.so",
+        "libui.so",
+        "libutils.so"
+      ],
+      "needed_after": [
+        "libbinder.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "libm.so",
+        "libpq_cust.so",
+        "libpqservice.so",
+        "libstdc++.so",
+        "libui.so",
+        "libutils.so"
+      ],
+      "reason": "The PQ executable has no libgui imports. Keep it in the vendor Binder namespace."
+    },
+    {
+      "path": "vendor/lib/libspeech_enh_lib.so",
+      "add_needed": [],
+      "remove_needed": [
+        "libnativehelper.so"
+      ],
+      "before_sha256": "156d65b1ab551e5bf5c675d72d71d37fd9f4fd95aaa17100390ac4fd8d53d970",
+      "after_sha256": "d58dc701bb0b1014bff9ccc84380526f1a3f794adfffdb69099c94b87e2612de",
+      "needed_before": [
+        "libnativehelper.so",
+        "libcutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "needed_after": [
+        "libcutils.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "reason": "The legacy 32-bit enhancement engine imports no JNI symbols and must load in the vendor audio namespace."
+    },
+    {
+      "path": "vendor/lib/libdpframework.so",
+      "add_needed": [
+        "libshim_binder.so"
+      ],
+      "rename_dynamic_symbols": {
+        "_ZN7android8PQClient12getTDSHPFlagEPi": "legacy_dp_get_tdshp_flag",
+        "_ZN7android8PQClient19getMappedTDSHPIndexEP13DISP_PQ_PARAMii": "legacy_dp_get_mapped_tdshp_index"
+      },
+      "before_sha256": "706b00eb91477b843e5e8fb9795046662c6708d4bdd0a0a41f8a97db311e4a05",
+      "after_sha256": "6609f0d1e75fc01f78d1ad387a6ec8cd04e74c25b4c37119ca33c7ccf27d2c5c",
+      "needed_before": [
+        "libbinder.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "libion.so",
+        "libion_mtk.so",
+        "libm.so",
+        "libm4u.so",
+        "libpq_prot.so",
+        "libpqservice.so",
+        "libstdc++.so",
+        "libstlport.so",
+        "libsync.so",
+        "libutils.so",
+        "libvcodecdrv.so"
+      ],
+      "needed_after": [
+        "libshim_binder.so",
+        "libbinder.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "libion.so",
+        "libion_mtk.so",
+        "libm.so",
+        "libm4u.so",
+        "libpq_prot.so",
+        "libpqservice.so",
+        "libstdc++.so",
+        "libstlport.so",
+        "libsync.so",
+        "libutils.so",
+        "libvcodecdrv.so"
+      ],
+      "reason": "Use native-size parcels for the legacy camera PQ client."
     }
   ]
 }

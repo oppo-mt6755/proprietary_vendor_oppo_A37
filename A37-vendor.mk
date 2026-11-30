@@ -105,7 +105,6 @@ PRODUCT_COPY_FILES += \
     vendor/oppo/A37/proprietary/vendor/bin/spm_loader:$(TARGET_COPY_OUT_VENDOR)/bin/spm_loader \
     vendor/oppo/A37/proprietary/vendor/bin/terservice:$(TARGET_COPY_OUT_VENDOR)/bin/terservice \
     vendor/oppo/A37/proprietary/vendor/bin/thermal_manager:$(TARGET_COPY_OUT_VENDOR)/bin/thermal_manager \
-    vendor/oppo/A37/proprietary/vendor/bin/vtservice:$(TARGET_COPY_OUT_VENDOR)/bin/vtservice \
     vendor/oppo/A37/proprietary/vendor/bin/wifi2agps:$(TARGET_COPY_OUT_VENDOR)/bin/wifi2agps \
     vendor/oppo/A37/proprietary/vendor/bin/wmt_launcher:$(TARGET_COPY_OUT_VENDOR)/bin/wmt_launcher \
     vendor/oppo/A37/proprietary/vendor/bin/wmt_loader:$(TARGET_COPY_OUT_VENDOR)/bin/wmt_loader \
@@ -189,7 +188,7 @@ PRODUCT_COPY_FILES += \
     vendor/oppo/A37/proprietary/vendor/lib/egl/libGLES_android.so:$(TARGET_COPY_OUT_VENDOR)/lib/egl/libGLES_android.so \
     vendor/oppo/A37/proprietary/vendor/lib/egl/libGLES_mali.so:$(TARGET_COPY_OUT_VENDOR)/lib/egl/libGLES_mali.so \
     vendor/oppo/A37/proprietary/vendor/lib/hw/audio.primary.mt6755.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/audio.primary.mt6755.so \
-    vendor/oppo/A37/proprietary/vendor/lib/hw/camera.mt6755.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/camera.mt6755.so \
+    vendor/oppo/A37/proprietary/vendor/lib/hw/camera.legacy.mt6755.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/camera.legacy.mt6755.so \
     vendor/oppo/A37/proprietary/vendor/lib/hw/gps.mt6755.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/gps.mt6755.so \
     vendor/oppo/A37/proprietary/vendor/lib/hw/gralloc.mt6755.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/gralloc.mt6755.so \
     vendor/oppo/A37/proprietary/vendor/lib/hw/memtrack.mt6755.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/memtrack.mt6755.so \
@@ -371,7 +370,7 @@ PRODUCT_COPY_FILES += \
     vendor/oppo/A37/proprietary/vendor/lib64/egl/libGLES_android.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libGLES_android.so \
     vendor/oppo/A37/proprietary/vendor/lib64/egl/libGLES_mali.so:$(TARGET_COPY_OUT_VENDOR)/lib64/egl/libGLES_mali.so \
     vendor/oppo/A37/proprietary/vendor/lib64/hw/audio.primary.mt6755.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/audio.primary.mt6755.so \
-    vendor/oppo/A37/proprietary/vendor/lib64/hw/camera.mt6755.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/camera.mt6755.so \
+    vendor/oppo/A37/proprietary/vendor/lib64/hw/camera.legacy.mt6755.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/camera.legacy.mt6755.so \
     vendor/oppo/A37/proprietary/vendor/lib64/hw/gps.mt6755.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/gps.mt6755.so \
     vendor/oppo/A37/proprietary/vendor/lib64/hw/gralloc.mt6755.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/gralloc.mt6755.so \
     vendor/oppo/A37/proprietary/vendor/lib64/hw/memtrack.mt6755.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/memtrack.mt6755.so \

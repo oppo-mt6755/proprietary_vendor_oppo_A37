@@ -32,6 +32,7 @@ def main():
         if current == item["before_sha256"] and args.apply:
             if needed(path) != item["needed_before"]:
                 raise SystemExit(f"Unexpected original dependencies: {path}")
+            patchelf = ["patchelf", "--page-size", str(item.get("page_size", manifest["page_size"]))]
             with tempfile.TemporaryDirectory(dir=path.parent) as work:
                 staged = Path(work) / path.name
                 shutil.copy2(path, staged)
@@ -44,22 +45,25 @@ def main():
                         raise SystemExit(f"Unexpected instruction at {offset:#x}: {path}")
                     data[offset:offset + len(before)] = after
                 staged.write_bytes(data)
+                for symbol in item.get("clear_symbol_versions", []):
+                    subprocess.run([*patchelf,
+                                    "--clear-symbol-version", symbol, str(staged)], check=True)
                 if item.get("rename_dynamic_symbols"):
                     symbol_map = Path(work) / "symbols.map"
                     symbol_map.write_text("".join(
                         f"{before} {after}\n" for before, after in
                         item["rename_dynamic_symbols"].items()))
-                    subprocess.run(["patchelf", "--page-size", str(manifest["page_size"]),
+                    subprocess.run([*patchelf,
                                     "--rename-dynamic-symbols", str(symbol_map), str(staged)],
                                    check=True)
                 for shim in reversed(item["add_needed"]):
                     if shim not in item["needed_before"]:
-                        subprocess.run(["patchelf", "--page-size", str(manifest["page_size"]),
+                        subprocess.run([*patchelf,
                                         "--add-needed", shim, str(staged)], check=True)
                 for library in item.get("remove_needed", []):
-                    subprocess.run(["patchelf", "--remove-needed", library, str(staged)], check=True)
+                    subprocess.run([*patchelf, "--remove-needed", library, str(staged)], check=True)
                 for before, after in item.get("replace_needed", {}).items():
-                    subprocess.run(["patchelf", "--page-size", str(manifest["page_size"]),
+                    subprocess.run([*patchelf,
                                     "--replace-needed", before, after, str(staged)], check=True)
                 if digest(staged) != item["after_sha256"]:
                     raise SystemExit(f"Patched hash differs; use {manifest['tool']}: {path}")
