@@ -5,11 +5,12 @@
     {
       "path": "vendor/lib/egl/libGLES_mali.so",
       "add_needed": [
+        "libshim_region.so",
         "libshim_atomic.so",
         "libutilscallstack.so"
       ],
       "before_sha256": "4c365a043e4c9c030176e533ef619f1842730a3895c14b715760d9d2439deb27",
-      "after_sha256": "ed022b5d0759f381fc1e8a34810281cd7f89826974a098bc6ab1e1f1e595b313",
+      "after_sha256": "5ceefa3d7b76bf8a7a5f94f3bb473ddc0d959348f20fee12546f1d027e0f06aa",
       "needed_before": [
         "libbinder.so",
         "libc.so",
@@ -30,6 +31,7 @@
         "libutils.so"
       ],
       "needed_after": [
+        "libshim_region.so",
         "libshim_atomic.so",
         "libutilscallstack.so",
         "libbinder.so",
@@ -50,7 +52,16 @@
         "libui.so",
         "libutils.so"
       ],
-      "reason": "CallStack moved from libutils to libutilscallstack on newer Android."
+      "reason": "CallStack moved from libutils to libutilscallstack on newer Android. Use the legacy Region layout for the stock Mali driver's inline accesses.",
+      "rename_dynamic_symbols": {
+        "_ZN7android6RegionC1Ev": "legacy_region_init",
+        "_ZN7android6RegionD1Ev": "legacy_region_destroy",
+        "_ZN7android6Region3setEjj": "legacy_region_set",
+        "_ZN7android6Region5clearEv": "legacy_region_clear",
+        "_ZN7android6Region6orSelfERKNS_4RectE": "legacy_region_union",
+        "_ZN7android6Region12subtractSelfERKNS_4RectE": "legacy_region_subtract",
+        "_ZNK7android6Region8getArrayEPj": "legacy_region_get_array"
+      }
     },
     {
       "path": "vendor/lib/libgpu_aux.so",
@@ -86,11 +97,12 @@
     {
       "path": "vendor/lib64/egl/libGLES_mali.so",
       "add_needed": [
+        "libshim_region.so",
         "libshim_atomic.so",
         "libutilscallstack.so"
       ],
       "before_sha256": "2420e81581bf51215b7b92823ee882153a69ca1cfecee5522e4cefe2a68ac295",
-      "after_sha256": "e5d7496961cc4143dfc8436cced59c59ac3d9b5c26944ab63f8ec96577cd594a",
+      "after_sha256": "98a4e7b992ace82dcc12badabf81c742f28ab5e9682f9471db4c20d1244ead95",
       "needed_before": [
         "libbinder.so",
         "libc.so",
@@ -111,6 +123,7 @@
         "libutils.so"
       ],
       "needed_after": [
+        "libshim_region.so",
         "libshim_atomic.so",
         "libutilscallstack.so",
         "libbinder.so",
@@ -131,7 +144,17 @@
         "libui.so",
         "libutils.so"
       ],
-      "reason": "CallStack moved from libutils to libutilscallstack on newer Android."
+      "reason": "CallStack moved from libutils to libutilscallstack on newer Android. Use the legacy Region layout for the stock Mali driver's inline accesses.",
+      "rename_dynamic_symbols": {
+        "_ZN7android6RegionC1Ev": "legacy_region_init",
+        "_ZN7android6RegionD1Ev": "legacy_region_destroy",
+        "_ZN7android6Region3setEjj": "legacy_region_set",
+        "_ZN7android6Region5clearEv": "legacy_region_clear",
+        "_ZN7android6Region6orSelfERKNS_4RectE": "legacy_region_union",
+        "_ZN7android6Region12subtractSelfERKNS_4RectE": "legacy_region_subtract",
+        "_ZNK7android6Region8getArrayEPm": "legacy_region_get_array"
+      },
+      "page_size": 65536
     },
     {
       "path": "vendor/lib64/libgpu_aux.so",
@@ -2357,6 +2380,7 @@
     {
       "path": "vendor/lib/hw/gralloc.mt6755.so",
       "add_needed": [
+        "mtkc.so",
         "libutilscallstack.so"
       ],
       "before_sha256": "1c95d4ac859693ba2f51c40f51f9d7460288bea15f76f1669a51c6827326f56d",
@@ -2374,9 +2398,10 @@
         "libstdc++.so",
         "libutils.so"
       ],
-      "reason": "CallStack moved from libutils to libutilscallstack on newer Android.",
-      "after_sha256": "9be1b5a6ed86f59f0d6a759fcc1febc9058993ea54186d34a768e003645a966b",
+      "reason": "CallStack moved from libutils to libutilscallstack on newer Android. The legacy gralloc also uses android_memset16 from mtkc.",
+      "after_sha256": "4f8c9fdc1fedcfbeb299628f5583317055a621389ce8909bcbf938c8463c7203",
       "needed_after": [
+        "mtkc.so",
         "libutilscallstack.so",
         "libGLESv1_CM.so",
         "libc.so",
@@ -2395,6 +2420,7 @@
     {
       "path": "vendor/lib64/hw/gralloc.mt6755.so",
       "add_needed": [
+        "mtkc.so",
         "libutilscallstack.so"
       ],
       "before_sha256": "29ecc297ec543eb07b19470ac1a7c4bdcb91f603c7372a999ac0f3ff6c2f85ca",
@@ -2412,9 +2438,10 @@
         "libstdc++.so",
         "libutils.so"
       ],
-      "reason": "CallStack moved from libutils to libutilscallstack on newer Android.",
-      "after_sha256": "eb9d6c23e6ff36040c5a034dd25a3629d9ecc6652b9f60dd0b16fc1e02a1c832",
+      "reason": "CallStack moved from libutils to libutilscallstack on newer Android. The legacy gralloc also uses android_memset16 from mtkc.",
+      "after_sha256": "57e6e53187ed24d71055191ad42da9ffb7082a445be66e86975e8a6c83fd192c",
       "needed_after": [
+        "mtkc.so",
         "libutilscallstack.so",
         "libGLESv1_CM.so",
         "libc.so",
@@ -3820,8 +3847,130 @@
       "after_sha256": "b1aa0fcbf0be23ffb8826177cfe76d8cb7c70efc937ecb8b0315cfd5679acb66"
     },
     {
-      "path": "vendor/lib/libgui_ext.so",
+      "path": "vendor/lib/libvcodecdrv.so",
       "add_needed": [],
+      "before_sha256": "0da3185d2681e504ea90f93a3524891259c0de824815783f5d00d10f4c07df01",
+      "after_sha256": "b1ca158f3d4cf1208ae0d7e3fe8bb826cd2e6fdfb3a6f301cf7addd1391b4a1a",
+      "needed_before": [
+        "libcutils.so",
+        "libdl.so",
+        "liblog.so",
+        "libvcodec_utility.so",
+        "libvcodec_oal.so",
+        "libmp4enc_sa.ca7.so",
+        "libvp8dec_sa.ca7.so",
+        "libvc1dec_sa.ca7.so",
+        "libvp8enc_sa.ca7.so",
+        "libmtk_drvb.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "needed_after": [
+        "libcutils.so",
+        "libdl.so",
+        "liblog.so",
+        "libvcodec_utility.so",
+        "libvcodec_oal.so",
+        "libmp4enc_sa.ca7.so",
+        "libvp8dec_sa.ca7.so",
+        "libvc1dec_sa.ca7.so",
+        "libvp8enc_sa.ca7.so",
+        "libmtk_drvb.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "byte_patches": [
+        {
+          "offset": 54882,
+          "before": "00f0b080",
+          "after": "00f0b0b8",
+          "reason": "Use the existing success exit in eVDecDrvInit after decoder initialization and skip the obsolete PerfService scenario registration."
+        }
+      ]
+    },
+    {
+      "path": "vendor/lib/libMtkOmxVdecEx.so",
+      "add_needed": [],
+      "remove_needed": [
+        "libmhalImageCodec.so"
+      ],
+      "before_sha256": "5f0d106a7eded843bb050dc7b0461399f1ff330a7ac9416f3cece9195464bc28",
+      "after_sha256": "cd26135729fbe90a08950786c373b93e068a79dfea19047f923c7c5f3fa50110",
+      "needed_before": [
+        "libutils.so",
+        "libcutils.so",
+        "libui.so",
+        "libgui_ext.so",
+        "libdl.so",
+        "libion.so",
+        "libion_mtk.so",
+        "libdpframework.so",
+        "libgralloc_extra.so",
+        "libstagefright.so",
+        "libvcodecdrv.so",
+        "libvcodec_utility.so",
+        "libhardware.so",
+        "libClearMotionFW.so",
+        "libmhalImageCodec.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "needed_after": [
+        "libutils.so",
+        "libcutils.so",
+        "libui.so",
+        "libgui_ext.so",
+        "libdl.so",
+        "libion.so",
+        "libion_mtk.so",
+        "libdpframework.so",
+        "libgralloc_extra.so",
+        "libstagefright.so",
+        "libvcodecdrv.so",
+        "libvcodec_utility.so",
+        "libhardware.so",
+        "libClearMotionFW.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so"
+      ],
+      "reason": "The video decoder has no imports from the JPEG codec stack, whose DpFragStream ABI does not match this device."
+    },
+    {
+      "path": "vendor/lib/libpq_prot.so",
+      "add_needed": [
+        "mtklog.so"
+      ],
+      "remove_needed": [],
+      "before_sha256": "8fe7a67bd0c5d89ae69ab3a7a4a606f5c8c699d6797eb9bf1104d357dabc51ee",
+      "after_sha256": "91e30f424f759b29bb891bf0cfe4208d9c27bf8f79c971d1754e895ba8a04fc1",
+      "needed_before": [
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "libm.so",
+        "libstdc++.so",
+        "libutils.so"
+      ],
+      "needed_after": [
+        "mtklog.so",
+        "libc.so",
+        "libcutils.so",
+        "libdl.so",
+        "libm.so",
+        "libstdc++.so",
+        "libutils.so"
+      ],
+      "reason": "Provide the stock picture-quality library's legacy logging import."
+    },
+    {
+      "path": "vendor/lib/libgui_ext.so",
+      "add_needed": [
+        "mtkui.so"
+      ],
       "before_sha256": "58e48f49a2dce91489c73f1a28894f92494a5cc0b2f9501bad1cd34411542f1e",
       "needed_before": [
         "libutils.so",
@@ -3841,6 +3990,7 @@
         "libm.so"
       ],
       "needed_after": [
+        "mtkui.so",
         "libutils.so",
         "libcutils.so",
         "libbinder.so",
@@ -3865,11 +4015,13 @@
           "reason": "Allocate the 160-byte Android 10 GraphicBuffer object; audited constructor call site"
         }
       ],
-      "after_sha256": "7f7cfb1dc3cf4891b49fc7f7f734563bef29336210beea15f01d5eef79d83256"
+      "after_sha256": "e58b3cb39da95cecba784095e8cdfa7e92c589809cd4b39c01ba9715386feb94"
     },
     {
       "path": "vendor/lib/libui_ext.so",
-      "add_needed": [],
+      "add_needed": [
+        "mtkui.so"
+      ],
       "before_sha256": "d1cb1c12e5c137b9ed8fad0cb199bd159db9c80ebb1fda3ecdb2ad153ccfdd34",
       "needed_before": [
         "libutils.so",
@@ -3885,6 +4037,7 @@
         "libm.so"
       ],
       "needed_after": [
+        "mtkui.so",
         "libutils.so",
         "libcutils.so",
         "libbinder.so",
@@ -3911,7 +4064,7 @@
           "reason": "Allocate the 160-byte Android 10 GraphicBuffer object; audited constructor call site"
         }
       ],
-      "after_sha256": "5a0ae1b87c26e56575f1d0cbab84f795ffb71f7f8df8355e4e899290757a538b"
+      "after_sha256": "e92333682c99419e6f14fee59726f49c2eeb54538a3c2d685a6c89fcf8f1e45b"
     },
     {
       "path": "vendor/bin/mtk_agpsd",
@@ -4157,6 +4310,64 @@
         "libcutils.so",
         "libm.so",
         "libstdc++.so"
+      ]
+    },
+    {
+      "path": "vendor/lib/libmal_rilproxy.so",
+      "add_needed": [
+        "mtkc.so"
+      ],
+      "before_sha256": "51ef1bc4f0da12722ba7fe3b8cbbea6f38166ecff916cab37272ab650db8143b",
+      "needed_before": [
+        "libc.so",
+        "libstdc++.so",
+        "libcutils.so",
+        "libdl.so",
+        "libbinder.so",
+        "libmdfx.so",
+        "libc++.so",
+        "libm.so"
+      ],
+      "after_sha256": "d32f0a95f3affdf4c8fae9ceadaa5dc925f181966eb45749ff590917c3ce229c",
+      "needed_after": [
+        "mtkc.so",
+        "libc.so",
+        "libstdc++.so",
+        "libcutils.so",
+        "libdl.so",
+        "libbinder.so",
+        "libmdfx.so",
+        "libc++.so",
+        "libm.so"
+      ]
+    },
+    {
+      "path": "vendor/lib64/libmal_rilproxy.so",
+      "add_needed": [
+        "mtkc.so"
+      ],
+      "before_sha256": "c4e609a11b02d7d83acee6aefb913113f28ef365175854c953d0d09a51c609f8",
+      "needed_before": [
+        "libc.so",
+        "libstdc++.so",
+        "libcutils.so",
+        "libdl.so",
+        "libbinder.so",
+        "libmdfx.so",
+        "libc++.so",
+        "libm.so"
+      ],
+      "after_sha256": "4ecf037c61def057b9ec6253fc090d27fd51f45e4ad26212f627f7249a55d6fa",
+      "needed_after": [
+        "mtkc.so",
+        "libc.so",
+        "libstdc++.so",
+        "libcutils.so",
+        "libdl.so",
+        "libbinder.so",
+        "libmdfx.so",
+        "libc++.so",
+        "libm.so"
       ]
     }
   ]

@@ -29,6 +29,7 @@ def main():
     for item in manifest["files"]:
         path = ROOT / "proprietary" / item["path"]
         current = digest(path)
+        page_size = item.get("page_size", manifest["page_size"])
         if current == item["before_sha256"] and args.apply:
             if needed(path) != item["needed_before"]:
                 raise SystemExit(f"Unexpected original dependencies: {path}")
@@ -49,17 +50,17 @@ def main():
                     symbol_map.write_text("".join(
                         f"{before} {after}\n" for before, after in
                         item["rename_dynamic_symbols"].items()))
-                    subprocess.run(["patchelf", "--page-size", str(manifest["page_size"]),
+                    subprocess.run(["patchelf", "--page-size", str(page_size),
                                     "--rename-dynamic-symbols", str(symbol_map), str(staged)],
                                    check=True)
                 for shim in reversed(item["add_needed"]):
                     if shim not in item["needed_before"]:
-                        subprocess.run(["patchelf", "--page-size", str(manifest["page_size"]),
+                        subprocess.run(["patchelf", "--page-size", str(page_size),
                                         "--add-needed", shim, str(staged)], check=True)
                 for library in item.get("remove_needed", []):
                     subprocess.run(["patchelf", "--remove-needed", library, str(staged)], check=True)
                 for before, after in item.get("replace_needed", {}).items():
-                    subprocess.run(["patchelf", "--page-size", str(manifest["page_size"]),
+                    subprocess.run(["patchelf", "--page-size", str(page_size),
                                     "--replace-needed", before, after, str(staged)], check=True)
                 if digest(staged) != item["after_sha256"]:
                     raise SystemExit(f"Patched hash differs; use {manifest['tool']}: {path}")
